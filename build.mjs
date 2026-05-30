@@ -7,7 +7,9 @@ await esbuild.build({
   bundle: true,
   define: {
     // NOTE: `JSON.stringify`は必要 ※利用しないと文字列の前後にダブルコートがつかない
-    "process.env.SHEET_ID": JSON.stringify(process.env.SHEET_ID ?? ""),
+    "process.env.SPREADSHEET_ID": JSON.stringify(
+      process.env.SPREADSHEET_ID ?? "",
+    ),
   },
   entryPoints: ["src/index.ts"],
   format: "cjs",
